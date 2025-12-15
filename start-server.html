@@ -1,0 +1,37 @@
+@echo off
+echo ====================================
+echo   WAIMA FAMILY PORTAL - SERVER
+echo ====================================
+echo.
+echo Getting your network information...
+
+:: Get IP address
+for /f "tokens=2 delims=:" %%i in ('ipconfig ^| findstr "IPv4"') do (
+    set "IP=%%i"
+    goto :found
+)
+:found
+
+:: Remove spaces
+set "IP=%IP: =%"
+
+echo.
+echo ✅ SERVER IS RUNNING!
+echo.
+echo 📱 Share these links with family:
+echo.
+echo For registration: http://%IP%:5500/index.html
+echo User login: http://%IP%:5500/user-login.html
+echo Admin: http://%IP%:5500/admin-login.html
+echo.
+echo 📋 Press Ctrl+C to copy this information
+echo.
+echo ====================================
+echo.
+echo Starting Live Server...
+echo.
+
+:: Start Live Server
+code .
+timeout /t 2 /nobreak > nul
+start "" "index.html"

@@ -1,0 +1,84 @@
+// Create a file called "network-info.html" with this code:
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Network Information</title>
+    <style>
+        body { padding: 40px; font-family: Arial; }
+        .info-box { background: #f0f0f0; padding: 20px; margin: 20px 0; border-radius: 10px; }
+        .ip-address { font-size: 24px; color: #7209b7; font-weight: bold; }
+        .copy-btn { padding: 10px 20px; background: #4361ee; color: white; border: none; border-radius: 5px; cursor: pointer; }
+    </style>
+    <script>
+        async function getIP() {
+            try {
+                const response = await fetch('https://api.ipify.org?format=json');
+                const data = await response.json();
+                document.getElementById('publicIp').textContent = data.ip;
+            } catch (error) {
+                document.getElementById('publicIp').textContent = 'Could not get public IP';
+            }
+        }
+        
+        function copyLink() {
+            const ip = document.getElementById('localIp').textContent;
+            const link = `http://${ip}:5500/index.html`;
+            navigator.clipboard.writeText(link);
+            alert(`Copied to clipboard!\n\nShare this link:\n${link}`);
+        }
+    </script>
+</head>
+<body onload="getIP()">
+    <h1>🌐 Network Information for Sharing</h1>
+    
+    <div class="info-box">
+        <h3>📱 For Phones/Tablets on Same WiFi:</h3>
+        <p>Open browser and go to:</p>
+        <div class="ip-address" id="localIp">
+            <script>
+                // This will show your local IP when page loads
+                fetch('/api/ip')
+                    .catch(() => {
+                        // If we can't get it from server, show instructions
+                        document.getElementById('localIp').innerHTML = 
+                            '192.168.x.xxx:5500<br><small>(Check next section for how to find)</small>';
+                    });
+            </script>
+        </div>
+        <button class="copy-btn" onclick="copyLink()">📋 Copy Sharing Link</button>
+    </div>
+    
+    <div class="info-box">
+        <h3>🔍 How to Find Your Local IP:</h3>
+        <h4>Windows:</h4>
+        <ol>
+            <li>Press <strong>Windows + R</strong>, type <code>cmd</code>, press Enter</li>
+            <li>Type <code>ipconfig</code> and press Enter</li>
+            <li>Look for <strong>IPv4 Address</strong> (usually 192.168.x.xxx)</li>
+        </ol>
+        
+        <h4>Mac:</h4>
+        <ol>
+            <li>Go to <strong>System Preferences → Network</strong></li>
+            <li>Select your WiFi connection</li>
+            <li>Find the <strong>IP Address</strong></li>
+        </ol>
+    </div>
+    
+    <div class="info-box">
+        <h3>📤 Share This Link with Family:</h3>
+        <p><strong>Link Format:</strong> <code>http://YOUR-IP:5500/index.html</code></p>
+        <p><strong>Example:</strong> <code>http://192.168.1.105:5500/index.html</code></p>
+        
+        <h4>What Family Members Need to Do:</h4>
+        <ol>
+            <li>Connect to the same WiFi as your computer</li>
+            <li>Open browser (Chrome/Safari) on phone/tablet/laptop</li>
+            <li>Enter the link you share with them</li>
+            <li>Click "Family Member Login" → "Register New Family Member"</li>
+            <li>Fill the registration form</li>
+            <li>Login and complete family information form</li>
+        </ol>
+    </div>
+</body>
+</html>

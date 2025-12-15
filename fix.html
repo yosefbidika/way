@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Fix Links</title>
+    <script>
+        function fixAllLinks() {
+            // Redirect any broken links
+            const paths = {
+                'user-dashboard.html': true,
+                'user-form.html': true,
+                'user-login.html': true,
+                'admin-login.html': true,
+                'register.html': true,
+                'admin-dashboard.html': true
+            };
+            
+            const currentFile = window.location.pathname.split('/').pop();
+            
+            if (paths[currentFile]) {
+                console.log(`File ${currentFile} exists`);
+            } else {
+                alert(`File ${currentFile} not found. Redirecting to home.`);
+                window.location.href = 'index.html';
+            }
+        }
+        
+        window.onload = fixAllLinks;
+    </script>
+</head>
+<body style="text-align: center; padding: 50px; font-family: Arial;">
+    <h1>🔗 Link Fixer</h1>
+    <p>Checking and fixing broken links...</p>
+    <div id="status">Loading...</div>
+    
+    <script>
+        // Check each required file
+        const files = ['user-dashboard.html', 'user-form.html', 'index.html'];
+        let allGood = true;
+        
+        files.forEach(file => {
+            fetch(file)
+                .then(res => {
+                    if (!res.ok) {
+                        allGood = false;
+                        document.getElementById('status').innerHTML += 
+                            `<div style="color:red;">❌ ${file} not found</div>`;
+                    }
+                })
+                .catch(() => {
+                    allGood = false;
+                    document.getElementById('status').innerHTML += 
+                        `<div style="color:red;">❌ ${file} not found</div>`;
+                });
+        });
+        
+        setTimeout(() => {
+            if (allGood) {
+                document.getElementById('status').innerHTML = 
+                    '<div style="color:green; font-size:24px;">✅ All files found!</div>' +
+                    '<p><a href="index.html" style="padding:10px 20px; background:#4361ee; color:white; text-decoration:none; border-radius:5px;">Go to Website</a></p>';
+            }
+        }, 2000);
+    </script>
+</body>
+</html>

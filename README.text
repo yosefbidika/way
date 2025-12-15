@@ -1,0 +1,41 @@
+Waima Family Portal - Setup Instructions
+
+1. OPENING THE WEBSITE:
+   - Open VS Code
+   - Click "File" → "Open Folder"
+   - Select the "waima-family-site" folder
+   - Right-click on "index.html" and select "Open with Live Server"
+     (If you don't have Live Server extension, install it first)
+
+2. TEST ACCOUNTS:
+   - Member login: username: user1, password: pass123
+   - Admin login: username: admin, password: admin123
+
+3. HOW IT WORKS:
+   - All data is stored in your browser's localStorage
+   - No internet connection needed after setup
+   - Data persists until browser cache is cleared
+
+4. PAGES:
+   - index.html: Login page
+   - register.html: Registration for new members
+   - form.html: Family information form
+   - dashboard.html: Admin dashboard
+
+5. FEATURES:
+   ✓ User login system
+   ✓ Registration for new members
+   ✓ Family information form with children details
+   ✓ Admin dashboard with statistics
+   ✓ Data export functionality
+   ✓ Responsive design
+
+6. NEXT STEPS FOR YOU:
+   - Replace sample data with your actual family information
+   - Customize names and fields as needed
+   - Add more family members through registration
+
+Note: This is a local application. For real deployment, you would need:
+   - A web hosting service
+   - A real database (not localStorage)
+   - Server-side programming

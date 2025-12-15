@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Check Files - Waima Family</title>
+    <style>
+        body { font-family: Arial; padding: 30px; }
+        .file-list { max-width: 600px; margin: 0 auto; }
+        .file-item { padding: 15px; margin: 10px 0; background: #f8f9fa; border-radius: 8px; }
+        .file-item.found { border-left: 5px solid #2ecc71; }
+        .file-item.missing { border-left: 5px solid #e74c3c; }
+        .status { float: right; font-weight: bold; }
+        .found .status { color: #2ecc71; }
+        .missing .status { color: #e74c3c; }
+        .btn { padding: 10px 20px; background: #4361ee; color: white; border: none; border-radius: 5px; cursor: pointer; margin: 20px 5px; }
+    </style>
+    <script>
+        const requiredFiles = [
+            'index.html',
+            'user-login.html',
+            'admin-login.html',
+            'register.html',
+            'user-form.html',
+            'user-dashboard.html',
+            'admin-dashboard.html',
+            'styles.css',
+            'script.js'
+        ];
+        
+        function checkFiles() {
+            const list = document.getElementById('fileList');
+            list.innerHTML = '';
+            
+            let allFound = true;
+            
+            requiredFiles.forEach(filename => {
+                const item = document.createElement('div');
+                item.className = 'file-item';
+                
+                fetch(filename)
+                    .then(response => {
+                        if (response.ok) {
+                            item.classList.add('found');
+                            item.innerHTML = `
+                                <strong>${filename}</strong>
+                                <span class="status">✅ Found</span>
+                            `;
+                        } else {
+                            throw new Error('File not found');
+                        }
+                    })
+                    .catch(error => {
+                        allFound = false;
+                        item.classList.add('missing');
+                        item.innerHTML = `
+                            <strong>${filename}</strong>
+                            <span class="status">❌ Missing</span>
+                        `;
+                    });
+                
+                list.appendChild(item);
+            });
+            
+            setTimeout(() => {
+                if (allFound) {
+                    document.getElementById('result').innerHTML = 
+                        '<h3 style="color:#2ecc71;">✅ All files found! System is ready.</h3>';
+                } else {
+                    document.getElementById('result').innerHTML = 
+                        '<h3 style="color:#e74c3c;">⚠️ Some files are missing. Create them first.</h3>';
+                }
+            }, 1000);
+        }
+        
+        function goToSite() {
+            window.location.href = 'index.html';
+        }
+    </script>
+</head>
+<body onload="checkFiles()">
+    <h1>🔍 Check Waima Family Portal Files</h1>
+    <p>Verifying all required files exist...</p>
+    
+    <div id="result" style="margin: 20px 0;"></div>
+    
+    <div id="fileList" class="file-list"></div>
+    
+    <div style="margin-top: 30px;">
+        <button class="btn" onclick="checkFiles()">🔄 Check Again</button>
+        <button class="btn" onclick="goToSite()">🏠 Go to Website</button>
+    </div>
+    
+    <div style="margin-top: 40px; background: #f0f8ff; padding: 20px; border-radius: 10px;">
+        <h3>📋 Required Files:</h3>
+        <ol>
+            <li><code>index.html</code> - Home page</li>
+            <li><code>user-login.html</code> - User login</li>
+            <li><code>admin-login.html</code> - Admin login</li>
+            <li><code>register.html</code> - User registration</li>
+            <li><code>user-form.html</code> - Family information form</li>
+            <li><code>user-dashboard.html</code> - User dashboard</li>
+            <li><code>admin-dashboard.html</code> - Admin dashboard</li>
+            <li><code>styles.css</code> - Styles</li>
+            <li><code>script.js</code> - JavaScript</li>
+        </ol>
+    </div>
+</body>
+</html>

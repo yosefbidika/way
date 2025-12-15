@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Test Admin Login</title>
+    <script>
+        function testAdmin() {
+            // Check what's in localStorage
+            console.log('Checking localStorage...');
+            const users = JSON.parse(localStorage.getItem('waimaUsers') || '[]');
+            console.log('All users:', users);
+            
+            // Check admin user specifically
+            const admin = users.find(u => u.username === 'admin' && u.role === 'admin');
+            console.log('Admin found:', admin);
+            
+            if (admin) {
+                console.log('Admin password:', admin.password);
+                alert('Admin exists! Password: ' + admin.password);
+            } else {
+                alert('Admin not found in localStorage');
+            }
+        }
+        
+        function resetData() {
+            localStorage.clear();
+            alert('LocalStorage cleared. Refresh page and try again.');
+        }
+    </script>
+</head>
+<body style="padding: 20px; font-family: Arial;">
+    <h1>Test Admin Login</h1>
+    <button onclick="testAdmin()">Test Admin Account</button>
+    <button onclick="resetData()" style="background: red; color: white; margin-left: 10px;">Reset All Data</button>
+    <div style="margin-top: 20px;">
+        <p>Expected admin credentials:</p>
+        <ul>
+            <li>Username: <strong>admin</strong></li>
+            <li>Password: <strong>AdminWaima@2024</strong></li>
+            <li>Role: <strong>admin</strong></li>
+        </ul>
+    </div>
+</body>
+</html>

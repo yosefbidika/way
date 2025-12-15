@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Emergency Admin Fix</title>
+    <script>
+        function forceCreateAdmin() {
+            // Force create admin account
+            const admin = {
+                id: 1,
+                username: 'admin',
+                password: 'WaimaAdmin2024!',
+                role: 'admin',
+                name: 'Administrator',
+                email: 'admin@waimafamily.com'
+            };
+            
+            localStorage.setItem('waimaUsers', JSON.stringify([admin]));
+            
+            alert('Admin account FORCE CREATED!\n\nUsername: admin\nPassword: WaimaAdmin2024!\n\nNow go to admin-login.html');
+            
+            // Auto-redirect
+            setTimeout(() => {
+                window.location.href = 'admin-login.html';
+            }, 1000);
+        }
+        
+        function showStorage() {
+            const users = JSON.parse(localStorage.getItem('waimaUsers') || '[]');
+            console.log('Current users:', users);
+            alert('Check browser console (F12) for users data');
+        }
+        
+        function clearAll() {
+            localStorage.clear();
+            alert('Everything cleared!');
+        }
+    </script>
+</head>
+<body style="padding: 50px; text-align: center; font-family: Arial;">
+    <h1>🔧 Emergency Admin Fix</h1>
+    
+    <div style="margin: 30px;">
+        <button onclick="forceCreateAdmin()" style="padding: 15px 30px; font-size: 18px; background: #7209b7; color: white; border: none; border-radius: 5px; cursor: pointer;">
+            🔨 FORCE CREATE ADMIN ACCOUNT
+        </button>
+    </div>
+    
+    <div style="margin: 20px;">
+        <button onclick="showStorage()" style="padding: 10px 20px; margin: 5px;">
+            👁️ Show Current Storage
+        </button>
+        <button onclick="clearAll()" style="padding: 10px 20px; margin: 5px; background: red; color: white;">
+            🗑️ Clear Everything
+        </button>
+    </div>
+    
+    <div style="margin-top: 40px; background: #f0f0f0; padding: 20px; border-radius: 10px; display: inline-block;">
+        <h3>Admin Credentials Being Created:</h3>
+        <p><strong>Username:</strong> admin</p>
+        <p><strong>Password:</strong> WaimaAdmin2024!</p>
+        <p><strong>Role:</strong> admin</p>
+    </div>
+</body>
+</html>
